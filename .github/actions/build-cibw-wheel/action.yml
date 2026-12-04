@@ -1,0 +1,57 @@
+name: Build cibuildwheel artifact
+description: Build and upload one cibuildwheel artifact
+
+inputs:
+  cibw-platform:
+    description: cibuildwheel platform to build for
+    required: true
+  matrix-only:
+    description: cibuildwheel build identifier to build
+    required: true
+  test-requires:
+    description: Optional dependencies to install for wheel tests
+    required: false
+    default: pytest
+  test-command:
+    description: Optional command to test built wheels
+    required: false
+    default: "pytest -q {project}/tests"
+
+runs:
+  using: composite
+  steps:
+    - name: Cache pip
+      uses: actions/cache@v6.1.0
+      with:
+        key: ${{ inputs.cibw-platform }}--${{ hashFiles('./requirements-build.txt') }}
+        path: ~/.cache/pip
+
+    - name: Setup python
+      uses: actions/setup-python@v7.1.0
+      with:
+        python-version: '3.14'
+
+    - run: python -m pip install -U pip setuptools wheel
+      shell: bash
+
+    - run: python -m pip install -Ur requirements-build.txt
+      shell: bash
+
+    - run: make prepare
+      shell: bash
+
+    - run: python -m cibuildwheel --output-dir wheelhouse --only "${{ inputs.matrix-only }}"
+      shell: bash
+      env:
+        CIBW_BUILD_FRONTEND: build
+        CIBW_SKIP: 'cp27-* pp*'
+        CIBW_DEPENDENCY_VERSIONS: pinned
+        CIBW_PLATFORM: ${{ inputs.cibw-platform }}
+        CIBW_TEST_REQUIRES: ${{ inputs.test-requires }}
+        CIBW_TEST_COMMAND: ${{ inputs.test-command }}
+
+    - uses: actions/upload-artifact@v7.0.2
+      with:
+        name: ${{ inputs.matrix-only }}
+        path: ./wheelhouse
+        retention-days: 1

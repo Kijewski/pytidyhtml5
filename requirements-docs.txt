@@ -1,0 +1,7 @@
+# Only the dependencies needed to build the documentation.
+# Expects the pytidyhtml5 wheel to be already installed.
+
+sphinx == 9.*
+sphinx_autodoc_typehints == 3.*
+sphinx_book_theme == 1.*
+sphinx_rtd_theme == 3.*
