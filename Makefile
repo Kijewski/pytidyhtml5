@@ -4,10 +4,10 @@ all: sdist wheel docs
 
 NAME := pytidyhtml5
 
-.PHONY: all sdist wheel clean docs prepare clean-generated clean-artifacts export-environ
+.PHONY: all sdist wheel clean install docs prepare clean-generated clean-artifacts export-environ
 
 FILES := Makefile MANIFEST.in _${NAME}.pyx README.rst setup.py \
-         lib/native.hpp lib/VERSION.txt lib/DESCRIPTION.txt \
+         lib/native.hpp lib/VERSION.txt lib/DESCRIPTION.rst \
          tidy-html5/build/cmake/libtidy.a
 
 
@@ -15,7 +15,7 @@ TIDY_CFLAGS := -O2 -fomit-frame-pointer -flto
 TIDY_CFLAGS += -fPIC -ggdb1 -pipe
 TIDY_CFLAGS += -fstack-protector-strong --param=ssp-buffer-size=8
 TIDY_CFLAGS += -fvisibility=internal -fmerge-all-constants
-TIDY_CFLAGS += -std=c11 -D_ISOC11_SOURCE -D_FORTIFY_SOURCE=2 -D_GNU_SOURCE
+TIDY_CFLAGS += -std=c23 -D_ISOC11_SOURCE -D_FORTIFY_SOURCE=2 -D_GNU_SOURCE
 
 
 CC := $(shell which gcc clang | head -n1 2> /dev/null)
@@ -94,9 +94,11 @@ wheel: _${NAME}.cpp ${FILES} | sdist
 	-rm -- dist/${NAME}-*.whl
 	python3 -m build --wheel
 
-docs: wheel $(wildcard docs/* docs/*/*)
+install: wheel
+	python3 -m pip install --force dist/${NAME}-*.whl
+
+docs: install $(wildcard docs/* docs/*/*)
 	-rm -r -- dist/html/
-	pip install --force dist/${NAME}-*.whl
 	python3 -m sphinx -M html docs/ dist/
 
 clean: clean-generated clean-artifacts
@@ -111,7 +113,7 @@ clean-artifacts:
 	-rm -r -- ./build/
 	-rm -r -- ./dist/
 	-rm -r -- ./"${NAME}.egg-info/"
-	-pip uninstall pytidyhtml5 -y
+	-python3 -m pip uninstall pytidyhtml5 -y
 
 export-environ:
 	@echo CC=${CC}

@@ -1,0 +1,40 @@
+name: Define cibuildwheel matrix
+description: Set up cibuildwheel and calculate its build identifiers
+
+inputs:
+  cibw-platform:
+    description: cibuildwheel platform to calculate identifiers for
+    required: true
+  archs:
+    description: Architectures to calculate identifiers for
+    required: false
+    default: all
+
+outputs:
+  matrix:
+    description: JSON array of cibuildwheel build identifiers
+    value: ${{ steps.set-matrix.outputs.matrix }}
+
+runs:
+  using: composite
+  steps:
+    - name: Setup python
+      uses: actions/setup-python@v7.1.0
+      with:
+        python-version: '3.14'
+
+    - run: python -m pip install -U pip wheel setuptools
+      shell: bash
+
+    - run: python -m pip install -U 'cibuildwheel==4.*'
+      shell: bash
+
+    - id: set-matrix
+      run: python -m cibuildwheel --print-build-identifiers | python -c 'import json, sys; print(json.dumps(sys.stdin.read().split()))' >> "$GITHUB_OUTPUT"
+      shell: bash
+      env:
+        CIBW_BUILD_FRONTEND: build
+        CIBW_SKIP: 'cp2* pp2*'
+        CIBW_DEPENDENCY_VERSIONS: pinned
+        CIBW_PLATFORM: ${{ inputs.cibw-platform }}
+        CIBW_ARCHS: all

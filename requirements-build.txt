@@ -1,0 +1,8 @@
+# Only the most basic dependencies to build wheels on the CI.
+
+build == 1.*
+cibuildwheel == 4.*
+cython == 3.*
+pytest == 9.*
+tox == 4.*
+wheel

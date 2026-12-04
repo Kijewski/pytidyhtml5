@@ -12,7 +12,7 @@ const char VERSION[] = {
 };
 
 const char LONGDESCRIPTION[] = {
-#   embed "./DESCRIPTION.txt"
+#   embed "./DESCRIPTION.rst"
 };
 
 const std::size_t VERSION_LENGTH = sizeof(VERSION) - 1;

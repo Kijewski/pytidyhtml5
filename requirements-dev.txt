@@ -1,7 +1,7 @@
-black
-build
-clang == 17.*
-cython == 3.*
+# All dependencies you need to develop the project.
+
+-r requirements-build.txt
+-r requirements-docs.txt
+
+cibuildwheel == 4.*
 inflection == 0.5.*
-setuptools
-wheel

@@ -1,0 +1,8 @@
+env_list = ["py"]
+
+[env_run_base]
+package = "editable"
+deps = ["cython", "pytest"]
+commands = [
+    ["pytest", "{tox_root}/tests"],
+]
