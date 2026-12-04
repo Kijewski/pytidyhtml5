@@ -3,7 +3,6 @@ Options
 
 .. autofunction:: pytidyhtml5.Option
 
-
 Getters
 -------
 
@@ -23,14 +22,12 @@ Getters
 
 .. autoattribute:: pytidyhtml5.Option.value
 
-
 Setters
 -------
 
 .. automethod:: pytidyhtml5.Option.set_value
 
 .. automethod:: pytidyhtml5.Option.reset
-
 
 Iterators
 ---------
@@ -40,7 +37,6 @@ Iterators
 .. automethod:: pytidyhtml5.Option.iter_picklist
 
 .. automethod:: pytidyhtml5.Option.iter_linked_options
-
 
 Miscellaneous
 -------------
@@ -52,8 +48,6 @@ Miscellaneous
 .. automethod:: pytidyhtml5.Option.__eq__
 
 .. automethod:: pytidyhtml5.Option.__ne__
-
-
 
 Getters as methods
 ------------------
