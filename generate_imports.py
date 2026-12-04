@@ -8,7 +8,6 @@ from re import match
 from clang.cindex import Index, Config, CursorKind
 from inflection import underscore
 
-
 root = abspath(dirname(__file__))
 
 Config.set_library_file(
