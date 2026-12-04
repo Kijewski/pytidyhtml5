@@ -36,7 +36,7 @@ cdef class Attr:
         else:
             return self.node._nonzero()
 
-    def __nonzero__(Attr self):
+    def __bool__(Attr self):
         return self._nonzero()
 
     def __repr__(Attr self):

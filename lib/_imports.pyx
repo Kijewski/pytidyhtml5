@@ -54,23 +54,24 @@ cdef extern from 'native.hpp' namespace 'PyTidyHtml5' nogil:
     ctypedef unsigned char UChar3[3]
     UChar3 utf8_bom
 
-    ctmbstr _text_fn  [T](T elem, ctmbstr fn(T) nogil)
-    object _bool_fn   [T](T elem, Bool    fn(T) nogil)
-    object _unicode_fn[T](T elem, ctmbstr fn(T) nogil)
-    object _ulong_fn  [T](T elem, ulong   fn(T) nogil)
-    object _uint_fn   [T](T elem, uint    fn(T) nogil)
-    object _int_fn    [T](T elem, int     fn(T) nogil)
+    ctmbstr _text_fn   [T](T elem, ctmbstr fn(T) noexcept nogil)
+    object  _bool_fn   [T](T elem, Bool    fn(T) noexcept nogil)
+    object  _unicode_fn[T](T elem, ctmbstr fn(T) noexcept nogil)
+    object  _ulong_fn  [T](T elem, ulong   fn(T) noexcept nogil)
+    object  _uint_fn   [T](T elem, uint    fn(T) noexcept nogil)
+    object  _int_fn    [T](T elem, int     fn(T) noexcept nogil)
 
-    ctmbstr _text_fn  [T, A](T elem, ctmbstr fn(T, A) nogil, A)
-    object _bool_fn   [T, A](T elem, Bool    fn(T, A) nogil, A)
-    object _unicode_fn[T, A](T elem, ctmbstr fn(T, A) nogil, A)
-    object _ulong_fn  [T, A](T elem, ulong   fn(T, A) nogil, A)
-    object _uint_fn   [T, A](T elem, uint    fn(T, A) nogil, A)
-    object _int_fn    [T, A](T elem, int     fn(T, A) nogil, A)
+    ctmbstr _text_fn2    "PyTidyHtml5::_text_fn"    [T, A](T elem, ctmbstr fn(T, A) noexcept nogil, A)
+    object  _bool_fn2    "PyTidyHtml5::_bool_fn"    [T, A](T elem, Bool    fn(T, A) noexcept nogil, A)
+    object  _unicode_fn2 "PyTidyHtml5::_unicode_fn" [T, A](T elem, ctmbstr fn(T, A) noexcept nogil, A)
+    object  _ulong_fn2   "PyTidyHtml5::_ulong_fn"   [T, A](T elem, ulong   fn(T, A) noexcept nogil, A)
+    object  _uint_fn2    "PyTidyHtml5::_uint_fn"    [T, A](T elem, uint    fn(T, A) noexcept nogil, A)
+    object  _int_fn2     "PyTidyHtml5::_int_fn"     [T, A](T elem, int     fn(T, A) noexcept nogil, A)
 
     PyObject **ref_document[Cls](PyObject *self)
     Out _reinterpret_cast[Out, In](In ptr)
     int call_bool_fn_1(object fn, object arg1)
+
     void reset_hash[T](T *obj)
     void reset_wstr[T](T *obj)
     void reset_wstr_length[T](T *obj)

@@ -7,7 +7,7 @@ cdef class InputSource:
         memset(&self.input_source, 0, sizeof(self.input_source))
         self.input_source.sourceData = <void*> self
 
-    def __nonzero__(InputSource self):
+    def __bool__(InputSource self):
         return (
             (self.input_source.sourceData is <void*> self) and
             (self.input_source.getByte is not NULL) and
@@ -70,7 +70,7 @@ cdef class FiledescriptorSource(InputSource):
         self.pushback_length = buffering
         self.buffer = PyByteArray_FromStringAndSize(NULL, FD_SOURCE_PUSHBACK_UNGET + buffering)
 
-    def __nonzero__(FiledescriptorSource self):
+    def __bool__(FiledescriptorSource self):
         return self.fd >= 0
 
     cpdef int close(FiledescriptorSource self):

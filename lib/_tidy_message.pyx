@@ -42,7 +42,7 @@ cdef class Message:
         'no values can be queried anymore.'
     )
 
-    def __nonzero__(Message self):
+    def __bool__(Message self):
         return self._nonzero()
 
     cpdef get_format_default(Message self):
@@ -334,7 +334,7 @@ cdef class MessageArg:
         'A MessageArg is truthy iff its Message is truthy.'
     )
 
-    def __nonzero__(MessageArg self):
+    def __bool__(MessageArg self):
         return self._nonzero()
 
     cpdef get_type(MessageArg self):
@@ -415,7 +415,7 @@ cdef class MessageArg:
         '''
         cdef Message message = self.message
         if message is not None:
-            return _unicode_fn(message.tidy_message, tidyGetArgFormat, &self.tidy_arg)
+            return _unicode_fn2(message.tidy_message, tidyGetArgFormat, &self.tidy_arg)
 
     type = property(get_type)
     value = property(get_value)
@@ -470,7 +470,7 @@ cdef class MessageIterArgs:
         else:
             return self.message._nonzero()
 
-    def __nonzero__(self):
+    def __bool__(self):
         return self._nonzero()
 
     def __iter__(self):
@@ -527,7 +527,7 @@ cdef class MessageIterValues:
         else:
             return self.message._nonzero()
 
-    def __nonzero__(self):
+    def __bool__(self):
         return self._nonzero()
 
     def __iter__(self):

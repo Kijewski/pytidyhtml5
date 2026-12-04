@@ -14,7 +14,7 @@ root = abspath(dirname(__file__))
 Config.set_library_file(
     (
         sorted(
-            glob("/usr/lib/llvm-*/lib/libclang.so.1"),
+            glob("/usr/lib/llvm-*/lib/libclang.so"),
             key=lambda p: float(match(r"/usr/lib/llvm-(\d+(?:[.]\d+)?)/", p).group(1)),
             reverse=True,
         )
