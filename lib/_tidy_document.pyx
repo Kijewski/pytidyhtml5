@@ -46,7 +46,7 @@ cdef class DocumentIterOptions:
         else:
             return self.document._nonzero()
 
-    def __nonzero__(DocumentIterOptions self):
+    def __bool__(DocumentIterOptions self):
         return self._nonzero()
 
     def __iter__(DocumentIterOptions self):
@@ -103,7 +103,7 @@ cdef class DocumentIterOptionIds:
         else:
             return self.document._nonzero()
 
-    def __nonzero__(DocumentIterOptionIds self):
+    def __bool__(DocumentIterOptionIds self):
         return self._nonzero()
 
     def __iter__(DocumentIterOptionIds self):
@@ -163,7 +163,7 @@ cdef class DocumentIterDeclTags:
         else:
             return self.document._nonzero()
 
-    def __nonzero__(DocumentIterDeclTags self):
+    def __bool__(DocumentIterDeclTags self):
         return self._nonzero()
 
     def __iter__(DocumentIterDeclTags self):
@@ -207,7 +207,7 @@ cdef class DocumentOptionsProxy:
         else:
             return self.document._nonzero()
 
-    def __nonzero__(DocumentOptionsProxy self):
+    def __bool__(DocumentOptionsProxy self):
         return self._nogil()
 
     def __iter__(DocumentOptionsProxy self):
@@ -263,7 +263,11 @@ cdef class DocumentOptionsProxy:
             raise KeyError
 
 
-cdef document_iter_ctmbstr_init(Document document, TidyIterator *out_tidy_iterator, TidyIterator fn(TidyDoc) noexcept nogil):
+cdef document_iter_ctmbstr_init(
+    Document document,
+    TidyIterator *out_tidy_iterator,
+    TidyIterator fn(TidyDoc) noexcept nogil,
+):
     cdef TidyDoc tidy_doc
     cdef TidyIterator tidy_iterator
 
@@ -287,7 +291,11 @@ cdef _result_to_outcome(int result):
     return parse_outcome
 
 
-cdef document_iter_ctmbstr_next(PyObject **document, TidyIterator *tidy_iterator, ctmbstr fn(TidyDoc, TidyIterator*) noexcept nogil):
+cdef document_iter_ctmbstr_next(
+    PyObject **document,
+    TidyIterator *tidy_iterator,
+    ctmbstr fn(TidyDoc, TidyIterator*) noexcept nogil,
+):
     cdef TidyDoc tidy_doc
     cdef TidyOption tidy_option
     cdef ctmbstr text
@@ -329,7 +337,7 @@ cdef class DocumentIterPriorityAttrs:
         else:
             return self.document._nonzero()
 
-    def __nonzero__(DocumentIterPriorityAttrs self):
+    def __bool__(DocumentIterPriorityAttrs self):
         return self._nonzero()
 
     def __iter__(DocumentIterPriorityAttrs self):
@@ -361,7 +369,7 @@ cdef class DocumentIterMutedMessages:
         else:
             return self.document._nonzero()
 
-    def __nonzero__(DocumentIterMutedMessages self):
+    def __bool__(DocumentIterMutedMessages self):
         return self._nonzero()
 
     def __iter__(DocumentIterMutedMessages self):
@@ -422,7 +430,7 @@ cdef class Document:
         else:
             return self.tidy_doc is not NULL
 
-    def __nonzero__(Document self):
+    def __bool__(Document self):
         return self._nonzero()
 
     def __repr__(Document self):
@@ -731,7 +739,7 @@ cdef class Document:
         if source_doc is dest_doc:
             return
 
-        return _bool_fn[TidyDoc, TidyDoc](other.tidy_doc, tidyOptCopyConfig, source_doc)
+        return _bool_fn2[TidyDoc, TidyDoc](other.tidy_doc, tidyOptCopyConfig, source_doc)
 
     def options_copy_from(Document self, Document other):
         if other is not None:

@@ -27,7 +27,7 @@ cdef class OutputSink:
         self.tidy_sink.sinkData = <void*> self
         self.tidy_sink.putByte = NULL
 
-    def __nonzero__(OutputSink self):
+    def __bool__(OutputSink self):
         return (
             (self.tidy_sink.sinkData is <void*> self) and
             (self.tidy_sink.putByte is not NULL)
@@ -57,10 +57,10 @@ cdef class CallbackSink(OutputSink):
         else:
             raise RuntimeError
 
-    def __nonzero__(CallbackSink self):
+    def __bool__(CallbackSink self):
         return (self.callback is not None) and (self.exception is None)
 
-    cdef void _put_byte_integer(CallbackSink self, byte bt):
+    cdef void _put_byte_integer(CallbackSink self, byte bt) noexcept:
         if self.exception is None:
             try:
                 CallFunction(<PyObject*> self.callback, b'B', <unsigned char> bt)
@@ -68,7 +68,7 @@ cdef class CallbackSink(OutputSink):
                 self.exception = ex
                 raise
 
-    cdef void _put_byte_bytes(CallbackSink self, byte bt):
+    cdef void _put_byte_bytes(CallbackSink self, byte bt) noexcept:
         cdef object datum
         if self.exception is None:
             datum = PyBytes_FromStringAndSize(<char*> &bt, 1)
@@ -78,7 +78,7 @@ cdef class CallbackSink(OutputSink):
                 self.exception = ex
                 raise
 
-    cdef void _put_byte_latin(CallbackSink self, byte bt):
+    cdef void _put_byte_latin(CallbackSink self, byte bt) noexcept:
         cdef object datum
         if self.exception is None:
             datum = PyUnicode_DecodeLatin1(<char*> &bt, 1, b'replace')
@@ -130,7 +130,7 @@ cdef class FiledescriptorSink(OutputSink):
         self.empty = buffering
         self.buffer = PyByteArray_FromStringAndSize(NULL, buffering)
 
-    def __nonzero__(FiledescriptorSink self):
+    def __bool__(FiledescriptorSink self):
         return self.fd >= 0
 
     def __enter__(FiledescriptorSink self):
@@ -219,7 +219,7 @@ cdef class VoidSink(OutputSink):
     def __cinit__(VoidSink self):
         self.tidy_sink.putByte = VoidSink.put_byte
 
-    def __nonzero__(VoidSink self):
+    def __bool__(VoidSink self):
         return True
 
     def release(VoidSink self):

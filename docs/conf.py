@@ -25,11 +25,7 @@ project = "PyTidyHTML5"
 copyright = "2019-2024, René Kijewski"
 author = "René Kijewski"
 
-with open(os.path.join(os.path.abspath(".."), "lib", "VERSION.txt"), "rt") as f:
-    # The full version, including alpha/beta/rc tags.
-    release = eval(f.read())
-    # The short X.Y version.
-    version = release  # '.'.join(release.split('.', 2)[:2])
+version = release = pytidyhtml5.__version__
 
 language = "en"
 

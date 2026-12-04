@@ -27,7 +27,7 @@ cdef class OptionPicklist:
         else:
             return self.option._nonzero()
 
-    def __nonzero__(OptionPicklist self):
+    def __bool__(OptionPicklist self):
         return self._nonzero()
 
     def __iter__(OptionPicklist self):
@@ -88,7 +88,7 @@ cdef class OptionIterLinkedOptions:
         else:
             return self.document._nonzero()
 
-    def __nonzero__(OptionIterLinkedOptions self):
+    def __bool__(OptionIterLinkedOptions self):
         return self._nonzero()
 
     def __iter__(OptionIterLinkedOptions self):
@@ -147,7 +147,7 @@ cdef class Option:
         else:
             return self.document._nonzero()
 
-    def __nonzero__(Option self):
+    def __bool__(Option self):
         return self._nonzero()
 
     def __repr__(Option self):
@@ -323,11 +323,11 @@ cdef class Option:
             if TidyUnknownOption < opt_id < N_TIDY_OPTIONS:
                 option_type = tidyOptGetType(tidy_option)
                 if option_type is TidyString:
-                    return _unicode_fn[TidyDoc, TidyOptionId](document.tidy_doc, tidyOptGetValue, opt_id)
+                    return _unicode_fn2[TidyDoc, TidyOptionId](document.tidy_doc, tidyOptGetValue, opt_id)
                 elif option_type is TidyInteger:
-                    return _ulong_fn[TidyDoc, TidyOptionId](document.tidy_doc, tidyOptGetInt, opt_id)
+                    return _ulong_fn2[TidyDoc, TidyOptionId](document.tidy_doc, tidyOptGetInt, opt_id)
                 elif option_type is TidyBoolean:
-                    return _bool_fn[TidyDoc, TidyOptionId](document.tidy_doc, tidyOptGetBool, opt_id)
+                    return _bool_fn2[TidyDoc, TidyOptionId](document.tidy_doc, tidyOptGetBool, opt_id)
 
     def __len__(self):
         '''

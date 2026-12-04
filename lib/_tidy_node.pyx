@@ -14,7 +14,7 @@ cdef class NodeIterChildren:
         else:
             return self.node._nonzero()
 
-    def __nonzero__(NodeIterChildren self):
+    def __bool__(NodeIterChildren self):
         return self._nonzero()
 
     def __iter__(NodeIterChildren self):
@@ -44,7 +44,7 @@ cdef class NodeIterAttributes:
         else:
             return self.attr._nonzero()
 
-    def __nonzero__(NodeIterAttributeIds self):
+    def __bool__(NodeIterAttributeIds self):
         return self._nonzero()
 
     def __iter__(NodeIterAttributes self):
@@ -74,7 +74,7 @@ cdef class NodeIterAttributeIds:
         else:
             return self.attr._nonzero()
 
-    def __nonzero__(NodeIterAttributeIds self):
+    def __bool__(NodeIterAttributeIds self):
         return self._nonzero()
 
     def __iter__(NodeIterAttributeIds self):
@@ -111,7 +111,7 @@ cdef class NodeAttrProxy:
         else:
             return self.node._nonzero()
 
-    def __nonzero__(NodeAttrProxy self):
+    def __bool__(NodeAttrProxy self):
         return self._nonzero()
 
     def __iter__(NodeAttrProxy self):
@@ -184,7 +184,7 @@ cdef class Node:
         else:
             return self.document._nonzero()
 
-    def __nonzero__(Node self):
+    def __bool__(Node self):
         return self._nonzero()
 
     def __repr__(Node self):

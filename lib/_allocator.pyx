@@ -39,6 +39,7 @@ cdef TidyAllocatorVtbl allocator_raw_vtbl = TidyAllocatorVtbl(
     allocator_free_raw,
     allocator_panic,
 )
+cdef TidyAllocator allocator_raw = TidyAllocator(&allocator_raw_vtbl)
 
 cdef TidyAllocatorVtbl allocator_gil_vtbl = TidyAllocatorVtbl(
     allocator_alloc_gil,
@@ -46,11 +47,4 @@ cdef TidyAllocatorVtbl allocator_gil_vtbl = TidyAllocatorVtbl(
     allocator_free_gil,
     allocator_panic,
 )
-
-cdef TidyAllocator allocator_raw = TidyAllocator(
-    &allocator_raw_vtbl,
-)
-
-cdef TidyAllocator allocator_gil = TidyAllocator(
-    &allocator_gil_vtbl,
-)
+cdef TidyAllocator allocator_gil = TidyAllocator(&allocator_gil_vtbl)

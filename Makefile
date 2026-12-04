@@ -1,40 +1,42 @@
-all: sdist bdist_wheel docs
+all: sdist wheel docs
 
 .DELETE_ON_ERROR:
 
 NAME := pytidyhtml5
 
-.PHONY: all sdist bdist_wheel clean docs prepare clean-generated clean-artifacts export-environ install
+.PHONY: all sdist wheel clean docs prepare clean-generated clean-artifacts export-environ
 
 FILES := Makefile MANIFEST.in _${NAME}.pyx README.rst setup.py \
          lib/native.hpp lib/VERSION.txt lib/DESCRIPTION.txt \
          tidy-html5/build/cmake/libtidy.a
 
 
-TIDY_CFLAGS := -O3 -flto -fPIC -g0 -pipe
+TIDY_CFLAGS := -O2 -fomit-frame-pointer -flto
+TIDY_CFLAGS += -fPIC -ggdb1 -pipe
+TIDY_CFLAGS += -fstack-protector-strong --param=ssp-buffer-size=8
 TIDY_CFLAGS += -fvisibility=internal -fmerge-all-constants
-TIDY_CFLAGS += -std=c11 -D_ISOC11_SOURCE -D_GNU_SOURCE
+TIDY_CFLAGS += -std=c11 -D_ISOC11_SOURCE -D_FORTIFY_SOURCE=2 -D_GNU_SOURCE
 
 
-CC:=$(shell which gcc clang g++ clang++ | head -n1 2> /dev/null)
-CXX:=$(shell which g++ clang++ gcc clang | head -n1 2> /dev/null)
-AR:=$(shell which gcc-ar llvm-ar ar | head -n1 2> /dev/null)
-RANLIB:=$(shell which gcc-ranlib llvm-ranlib ranlib | head -n1 2> /dev/null)
+CC := $(shell which gcc clang | head -n1 2> /dev/null)
+CXX := $(shell which g++ clang++ | head -n1 2> /dev/null)
+AR := $(shell which gcc-ar llvm-ar ar | head -n1 2> /dev/null)
+RANLIB := $(shell which gcc-ranlib llvm-ranlib ranlib | head -n1 2> /dev/null)
 
 ifeq ($(findstring */c/,*${CC}),*/c/)
-  CC:=$(patsubst /c/%,c:/%,${CC}).exe
+  CC := $(patsubst /c/%,c:/%,${CC}).exe
 endif
 
 ifeq ($(findstring */c/,*${CXX}),*/c/)
-  CXX:=$(patsubst /c/%,c:/%,${CXX}).exe
+  CXX := $(patsubst /c/%,c:/%,${CXX}).exe
 endif
 
 ifeq ($(findstring */c/,*${AR}),*/c/)
-  AR:=$(patsubst /c/%,c:/%,${AR}).exe
+  AR := $(patsubst /c/%,c:/%,${AR}).exe
 endif
 
 ifeq ($(findstring */c/,*${RANLIB}),*/c/)
-  RANLIB:=$(patsubst /c/%,c:/%,${RANLIB}).exe
+  RANLIB := $(patsubst /c/%,c:/%,${RANLIB}).exe
 endif
 
 export CC
@@ -58,7 +60,8 @@ tidy-html5/build/cmake/libtidy.a: | tidy-html5/.git
 			-DCMAKE_C_COMPILER="${CC}" \
 			-DCMAKE_CXX_COMPILER="${CXX}" \
 			-DCMAKE_AR="${AR}" \
-			-DCMAKE_RANLIB="${RANLIB}"
+			-DCMAKE_RANLIB="${RANLIB}" \
+			-DCMAKE_POLICY_VERSION_MINIMUM=3.5
 
 	cd tidy-html5/build/cmake/ && \
 		$(MAKE) VERBOSE=1 -B tidy-static
@@ -77,7 +80,7 @@ _${NAME}.cpp: _${NAME}.pyx $(wildcard lib/*.pyx) | lib/_import_tidy_enum.pyx
 
 	python3 -m Cython.Build.Cythonize -f $<
 
-	sed -i.bak '1s;^;#include "./lib/_fix-mingw32-w64s-cmath.h"\
+	sed -i.bak '2s;^;#include "./lib/_fix-mingw32-w64s-cmath.h"\
 ;' $@
 	sed -i.bak 's/%z/%" PY_FORMAT_SIZE_T "/g' $@
 
@@ -87,14 +90,11 @@ sdist: _${NAME}.cpp ${FILES}
 	-rm -- dist/${NAME}-*.tar.gz
 	python3 -m build --sdist
 
-bdist_wheel: _${NAME}.cpp ${FILES} | sdist
+wheel: _${NAME}.cpp ${FILES} | sdist
 	-rm -- dist/${NAME}-*.whl
 	python3 -m build --wheel
 
-install: bdist_wheel
-	python3 -m pip install --force dist/pytidyhtml5-*.whl
-
-docs: install $(wildcard docs/* docs/*/*)
+docs: wheel $(wildcard docs/* docs/*/*)
 	-rm -r -- dist/html/
 	pip install --force dist/${NAME}-*.whl
 	python3 -m sphinx -M html docs/ dist/

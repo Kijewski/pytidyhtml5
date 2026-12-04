@@ -49,7 +49,7 @@ cdef class Buffer:
     def __cinit__(Buffer self, *args):
         memset(&self.tidy_buffer, 0, sizeof(self.tidy_buffer))
 
-    def __nonzero__(Buffer self):
+    def __bool__(Buffer self):
         return self.tidy_buffer.allocator is not NULL
 
     def __dealloc__(Buffer self):
@@ -199,18 +199,18 @@ cdef class StringBuffer(Buffer):
             result = ObjectInit(<PyObject*> self.tidy_buffer.bp, unicode)
 
             (<PyASCIIObject*> result).length = length
-            reset_hash(<PyASCIIObject*> result)
-            reset_wstr(<PyASCIIObject*> result)
             (<PyASCIIObject*> result).state.interned = SSTATE_NOT_INTERNED
             (<PyASCIIObject*> result).state.kind = PyUnicode_1BYTE_KIND
             (<PyASCIIObject*> result).state.compact = True
-            set_ready(<PyASCIIObject*> result)
             (<PyASCIIObject*> result).state.ascii = is_ascii
+            reset_hash(<PyASCIIObject*> result)
+            reset_wstr(<PyASCIIObject*> result)
+            set_ready(<PyASCIIObject*> result)
 
             if not is_ascii:
                 (<PyCompactUnicodeObject*> result).utf8_length = 0
                 (<PyCompactUnicodeObject*> result).utf8 = NULL
-                reset_wstr_length(<PyASCIIObject*> result)
+                reset_wstr_length(<PyCompactUnicodeObject*> result)
 
         self.tidy_buffer.allocator = NULL
         self.tidy_buffer.bp = NULL

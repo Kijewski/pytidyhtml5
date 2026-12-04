@@ -83,7 +83,6 @@ cdef extern from 'Python.h':
 
     ctypedef struct PyBytesObject:
         PyVarObject ob_base
-        Py_hash ob_shash
         char ob_sval[1]
 
     void *ObjectRealloc 'PyObject_Realloc'(void *p, size_t n)
