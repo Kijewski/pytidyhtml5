@@ -64,7 +64,8 @@ def test_basic_sanity():
 
         assert tidy_document("Hallöchen", options=options) == expected
     finally:
-        set_language(old_lang)
+        if old_lang is not None:
+            set_language(old_lang)
 
 
 def test_tidy_fragment_does_not_add_document_elements():
@@ -74,6 +75,7 @@ def test_tidy_fragment_does_not_add_document_elements():
         quiet=True,
     )
 
+    assert isinstance(fragment, str)
     assert fragment.startswith("<p>Hello</p>")
     assert "<html>" not in fragment
     assert "<body>" not in fragment
