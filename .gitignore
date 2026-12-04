@@ -6,6 +6,7 @@ built_wheel/
 cython_debug/
 dist/
 *.egg-info/
+__pycache__/
 
 *.c
 *.cpp

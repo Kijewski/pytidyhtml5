@@ -1,3 +1,5 @@
+import pytest
+
 from pytidyhtml5 import (
     AttrSortStrategy,
     LineEnding,
@@ -5,6 +7,7 @@ from pytidyhtml5 import (
     get_language,
     set_language,
     tidy_document,
+    tidy_fragment,
 )
 
 
@@ -62,3 +65,36 @@ def test_basic_sanity():
         assert tidy_document("Hallöchen", options=options) == expected
     finally:
         set_language(old_lang)
+
+
+def test_tidy_fragment_does_not_add_document_elements():
+    fragment = tidy_fragment(
+        "<p>Hello</p>",
+        encoding="unicode",
+        quiet=True,
+    )
+
+    assert fragment.startswith("<p>Hello</p>")
+    assert "<html>" not in fragment
+    assert "<body>" not in fragment
+
+
+def test_tidy_document_accepts_utf8_bytes():
+    result = tidy_document(
+        "Hallöchen".encode("utf-8"),
+        input_encoding="utf8",
+        encoding="utf8",
+        quiet=True,
+    )
+
+    assert isinstance(result, bytes)
+    assert "Hallöchen".encode("utf-8") in result
+
+
+def test_tidy_document_rejects_input_encoding_for_string():
+    with pytest.raises(ValueError, match="Unused parameter input_encoding"):
+        tidy_document(
+            "<p>Hello</p>",
+            input_encoding="utf8",
+            quiet=True,
+        )
