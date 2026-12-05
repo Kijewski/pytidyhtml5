@@ -13,15 +13,18 @@ FILES := Makefile MANIFEST.in _${NAME}.pyx README.rst setup.py \
 
 TIDY_CFLAGS := -O2 -fomit-frame-pointer -flto
 TIDY_CFLAGS += -fPIC -ggdb1 -pipe
-TIDY_CFLAGS += -fstack-protector-strong --param=ssp-buffer-size=8
 TIDY_CFLAGS += -fvisibility=internal -fmerge-all-constants
 TIDY_CFLAGS += -std=c23 -D_ISOC11_SOURCE -D_FORTIFY_SOURCE=2 -D_GNU_SOURCE
 
+undefine CC
+undefine CXX
+undefine AR
+undefine RANLIB
 
-CC := $(shell which gcc clang | head -n1 2> /dev/null)
-CXX := $(shell which g++ clang++ | head -n1 2> /dev/null)
-AR := $(shell which gcc-ar llvm-ar ar | head -n1 2> /dev/null)
-RANLIB := $(shell which gcc-ranlib llvm-ranlib ranlib | head -n1 2> /dev/null)
+CC     := $(shell which "${CC}"     gcc clang | head -n1 2> /dev/null)
+CXX    := $(shell which "${CXX}"    g++ clang++ | head -n1 2> /dev/null)
+AR     := $(shell which "${AR}"     gcc-ar llvm-ar ar | head -n1 2> /dev/null)
+RANLIB := $(shell which "${RANLIB}" gcc-ranlib llvm-ranlib ranlib | head -n1 2> /dev/null)
 
 ifeq ($(findstring */c/,*${CC}),*/c/)
   CC := $(patsubst /c/%,c:/%,${CC}).exe

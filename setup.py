@@ -5,47 +5,30 @@ from platform import system
 from setuptools import setup, Extension
 from subprocess import check_output
 
+extra_compile_args = [
+    "-std=c++23",
+    "-flto",
+    "-O2",
+    "-fomit-frame-pointer",
+    "-fPIC",
+    "-ggdb1",
+    "-pipe",
+    "-D_FORTIFY_SOURCE=2",
+    "-isystem",
+    "tidy-html5/include/",
+]
+
 if system() == "Linux":
-    extra_compile_args = [
-        "-std=c++23",
-        "-flto",
-        "-O2",
-        "-fomit-frame-pointer",
-        "-fPIC",
-        "-ggdb1",
-        "-pipe",
-        "-D_FORTIFY_SOURCE=2",
-        "-fstack-protector-strong",
-        "--param=ssp-buffer-size=8",
-        "-isystem",
-        "tidy-html5/include/",
-    ]
     extra_link_args = [
         *extra_compile_args,
         "tidy-html5/build/cmake/libtidy.a",
-        "-fPIC",
         "-Wl,-zrelro,-znow,-zcombreloc,-znocommon,-znoexecstack",
     ]
 else:
     # OSX or Windows
-    extra_compile_args = [
-        "-std=c++23",
-        "-flto",
-        "-O2",
-        "-fomit-frame-pointer",
-        "-fPIC",
-        "-ggdb1",
-        "-pipe",
-        "-D_FORTIFY_SOURCE=2",
-        "-fstack-protector-strong",
-        "--param=ssp-buffer-size=8",
-        "-isystem",
-        "tidy-html5/include/",
-    ]
     extra_link_args = [
         *extra_compile_args,
         "tidy-html5/build/cmake/libtidy.a",
-        "-fPIC",
     ]
 
 if system() == "Windows":
@@ -70,7 +53,6 @@ if system() == "Windows":
             "-O2",
             "-g",
             "-fwrapv",
-            "-fstack-protector-strong",
             "-DNDEBUG",
             "-D_FORTIFY_SOURCE=2",
             "-DMS_WIN64",  # https://github.com/cython/cython/issues/3405#issuecomment-596975159

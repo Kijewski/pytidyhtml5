@@ -30,7 +30,7 @@ runs:
       shell: bash
 
     - id: set-matrix
-      run: python -m cibuildwheel --print-build-identifiers | python -c 'import json, sys; print(json.dumps(sys.stdin.read().split()))' >> "$GITHUB_OUTPUT"
+      run: python -m cibuildwheel --print-build-identifiers | python -c 'import json, sys; print("matrix=" + json.dumps(sys.stdin.read().split()))' >> "$GITHUB_OUTPUT"
       shell: bash
       env:
         CIBW_BUILD_FRONTEND: build
