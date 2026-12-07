@@ -12,16 +12,10 @@ inputs:
 runs:
   using: composite
   steps:
-    - name: Install GCC
-      id: install_cc
-      uses: rlalik/setup-cpp-compiler@v2
-      with:
-        compiler: g++-15
-
     - name: Cache pip
       uses: actions/cache@v6.1.0
       with:
-        key: ${{ inputs.cibw-platform }}--${{ hashFiles('./requirements-build.txt') }}
+        key: ${{ inputs.cibw-platform }}--${{ hashFiles('./requirements/build.txt') }}
         path: ~/.cache/pip
 
     - name: Setup python
@@ -32,14 +26,11 @@ runs:
     - run: python -m pip install -U pip setuptools wheel
       shell: bash
 
-    - run: python -m pip install -Ur requirements-build.txt
+    - run: python -m pip install -Ur requirements/build.txt
       shell: bash
 
-    - run: make prepare --environment-overrides
+    - run: make prepare
       shell: bash
-      env:
-        CC: ${{ steps.install_cc.outputs.cc }}
-        CXX: ${{ steps.install_cc.outputs.cxx }}
 
     - run: python -m cibuildwheel --output-dir wheelhouse --only "${{ inputs.matrix-only }}"
       shell: bash
@@ -50,9 +41,6 @@ runs:
         CIBW_PLATFORM: ${{ inputs.cibw-platform }}
         CIBW_TEST_REQUIRES: pytest
         CIBW_TEST_COMMAND: "pytest -q {project}/tests"
-        CIBW_ENVIRONMENT_PASS: CC CXX
-        CC: ${{ steps.install_cc.outputs.cc }}
-        CXX: ${{ steps.install_cc.outputs.cxx }}
 
     - uses: actions/upload-artifact@v7.0.2
       with:

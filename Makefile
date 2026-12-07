@@ -7,14 +7,13 @@ NAME := pytidyhtml5
 .PHONY: all sdist wheel clean install docs prepare clean-generated clean-artifacts export-environ
 
 FILES := Makefile MANIFEST.in _${NAME}.pyx README.rst setup.py \
-         lib/native.hpp lib/VERSION.txt lib/DESCRIPTION.rst \
-         tidy-html5/build/cmake/libtidy.a
+         lib/native.hpp lib/DESCRIPTION.inc lib/VERSION.inc \
+		 tidy-html5/build/cmake/libtidy.a
 
 
-TIDY_CFLAGS := -O2 -fomit-frame-pointer -flto
-TIDY_CFLAGS += -fPIC -ggdb1 -pipe
-TIDY_CFLAGS += -fvisibility=internal -fmerge-all-constants
-TIDY_CFLAGS += -std=c23 -D_ISOC11_SOURCE -D_FORTIFY_SOURCE=2 -D_GNU_SOURCE
+TIDY_CFLAGS := -std=c11 -O2 -ggdb1 -pipe
+TIDY_CFLAGS += -fPIC -fvisibility=internal -fomit-frame-pointer
+TIDY_CFLAGS += -D_ISOC11_SOURCE -D_FORTIFY_SOURCE=2 -D_GNU_SOURCE
 
 undefine CC
 undefine CXX
@@ -75,7 +74,13 @@ tidy-html5/build/cmake/libtidy.a: | tidy-html5/.git
 	-rm tidy-html5/build/cmake/libtidy.so*
 
 lib/_import_tidy_enum.pyx:
-	./generate_imports.py
+	python3 scripts/generate_imports.py
+
+lib/DESCRIPTION.inc: lib/DESCRIPTION.rst
+	python3 scripts/escape-for-cpy.py > $@ < $<
+
+lib/VERSION.inc: lib/VERSION.txt
+	python3 scripts/escape-for-cpy.py > $@ < $<
 
 _${NAME}.cpp: _${NAME}.pyx $(wildcard lib/*.pyx) | lib/_import_tidy_enum.pyx
 	-rm -- dist/*.so

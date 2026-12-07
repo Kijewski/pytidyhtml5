@@ -8,7 +8,11 @@ from re import match
 from clang.cindex import Index, Config, CursorKind
 from inflection import underscore
 
-root = abspath(dirname(__file__))
+assert __name__ == "__main__"
+
+
+tools = abspath(dirname(__file__))
+root = join(tools, "..")
 
 Config.set_library_file(
     (
@@ -22,7 +26,7 @@ Config.set_library_file(
 )
 
 index = Index.create()
-tu = index.parse(join(root, "generate_imports_transclusion.h"))
+tu = index.parse(join(tools, "generate_imports_transclusion.h"))
 
 enums = {}
 

@@ -1,7 +1,7 @@
 # All dependencies you need to develop the project.
 
--r requirements-build.txt
--r requirements-docs.txt
+-r build.txt
+-r docs.txt
 
 cibuildwheel == 4.*
 inflection == 0.5.*

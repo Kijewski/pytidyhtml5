@@ -8,11 +8,11 @@ namespace PyTidyHtml5 {
 inline namespace {
 
 const char VERSION[] = {
-#   embed "./VERSION.txt"
+#   include "./VERSION.inc"
 };
 
 const char LONGDESCRIPTION[] = {
-#   embed "./DESCRIPTION.rst"
+#   include "./DESCRIPTION.inc"
 };
 
 const std::size_t VERSION_LENGTH = sizeof(VERSION) - 1;

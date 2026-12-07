@@ -3,4 +3,7 @@ include pytidyhtml5.cpp
 include pytidyhtml5.pyx
 recursive-include lib **
 recursive-include pytidyhtml5 **
+recursive-include scripts **
+recursive-include requirements **
+recursive-include tests **
 include tidy-html5/build/cmake/libtidy.a

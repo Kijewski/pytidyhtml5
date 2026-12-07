@@ -6,8 +6,7 @@ from setuptools import setup, Extension
 from subprocess import check_output
 
 extra_compile_args = [
-    "-std=c++23",
-    "-flto",
+    "-std=c++11",
     "-O2",
     "-fomit-frame-pointer",
     "-fPIC",

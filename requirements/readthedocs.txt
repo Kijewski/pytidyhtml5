@@ -1,5 +1,5 @@
 # The dependencies needed to build the documentation, and the pre-built project itself.
 
--r requirements-docs.txt
+-r docs.txt
 
 pytidyhtml5 == 2026.12.4
