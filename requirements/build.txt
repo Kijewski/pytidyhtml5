@@ -4,6 +4,6 @@ build == 1.*
 cibuildwheel == 4.*
 cython == 3.*
 pytest == 9.*
-setuptools >= 61
+setuptools >= 84.2.1
 tox == 4.*
 wheel
