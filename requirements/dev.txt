@@ -4,4 +4,4 @@
 -r docs.txt
 
 cibuildwheel == 4.*
-inflection == 0.5.*
+inflection == 0.6.*
